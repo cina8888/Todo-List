@@ -33,7 +33,7 @@ function App() {
   function handleSubmit(e) {
     e.preventDefault();              // chặn trang tự động tải lại
     if (title.trim() === "") return; //rỗng thì dừng
-    setTodos([...todos, {id: Date.now(), title: title}]);
+    setTodos([...todos, {id: Date.now(), title: title.trim(), completed: false}]);
     setTitle("");
   }
 

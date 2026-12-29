@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useEffect } from 'react';
 import { TodoItem } from './components/TodoItem.jsx';
-
+import { TodoFilter } from './components/TodoFilter.jsx';
+import { TodoForm } from './components/TodoForm.jsx';
 import './App.css'
 
 
@@ -9,7 +10,6 @@ function App() {
   const [isLoading, setIsLoading] = useState(true);
   const [todos, setTodos] = useState([]);
   const [isError, setError] = useState(false); 
-  const [title, setTitle] = useState("");
   const [filter, setFilter] = useState("All");
 
   useEffect(() =>{
@@ -31,11 +31,8 @@ function App() {
     fetchdata();
   }, []);
 
-  function handleSubmit(e) {
-    e.preventDefault();              // chặn trang tự động tải lại
-    if (title.trim() === "") return; //rỗng thì dừng
+  function handleAdd(title) {
     setTodos([...todos, {id: Date.now(), title: title.trim(), completed: false}]);
-    setTitle("");
   }
 
   function visibleTodos() {
@@ -61,14 +58,9 @@ function App() {
 
   return (
     <>
-      <form onSubmit={handleSubmit}>
-        <input value={title} onChange={(e) => setTitle(e.target.value)} />
-        <button type="submit">Thêm</button>
-      </form>
+      <TodoForm onAdd={handleAdd}/>
       
-      <button onClick={() => setFilter("All")}>Tất Cả</button>
-      <button onClick={() => setFilter("Pending")}>Chưa Xong</button>
-      <button onClick={() => setFilter("Done")}>Đã Xong</button>
+      <TodoFilter onChange={setFilter}/>
     
       <ul>
         {

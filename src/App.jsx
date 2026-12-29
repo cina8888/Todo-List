@@ -7,13 +7,12 @@ function App() {
   return (
     <>
       <nav>
-        <Link to="/">Trang Chủ</Link>
+        <Link to="/">Todo</Link>
         <Link to="/gioi-thieu">About</Link>
-        <Link to="/todo">Todo</Link>
       </nav>
       <Routes>
         <Route path="/gioi-thieu" element={<AboutPage />} />
-        <Route path="/todo" element={<TodoPage />} />
+        <Route path="/" element={<TodoPage />} />
       </Routes>
     </>
   );

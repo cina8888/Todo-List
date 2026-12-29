@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useEffect } from 'react';
-import { TodoItem } from './components/TodoItems.jsx';
+import { TodoItem } from './components/TodoItem.jsx';
 
 import './App.css'
 
@@ -37,8 +37,8 @@ function App() {
     setTodos(todos.filter((i) => i.id !== id))
   }
 
-  if (isLoading) return "Loading...";
-  if (isError) return "Unknown Error!";
+  if (isLoading) return "Đang tải...";
+  if (isError) return "Có lỗi xảy ra!";
 
   return (
     <>

@@ -9,6 +9,7 @@ function App() {
   const [isLoading, setIsLoading] = useState(true);
   const [todos, setTodos] = useState([]);
   const [isError, setError] = useState(false); 
+  const [title, setTitle] = useState("");
 
   useEffect(() =>{
     async function fetchdata() {
@@ -29,6 +30,13 @@ function App() {
     fetchdata();
   }, []);
 
+  function handleSubmit(e) {
+    e.preventDefault();              // chặn trang tự động tải lại
+    if (title.trim() === "") return; //rỗng thì dừng
+    setTodos([...todos, {id: Date.now(), title: title}]);
+    setTitle("");
+  }
+
   function handleToggle(id) {
     setTodos(todos.map((i) => i.id === id ? {...i, completed: !i.completed} : i))
   } 
@@ -42,6 +50,11 @@ function App() {
 
   return (
     <>
+      <form onSubmit={handleSubmit}>
+        <input value={title} onChange={(e) => setTitle(e.target.value)} />
+        <button type="submit">Thêm</button>
+      </form>
+      
       <ul>
         {
           todos.map((i) => (

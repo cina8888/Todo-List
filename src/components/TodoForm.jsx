@@ -13,8 +13,8 @@ export function TodoForm({onAdd}) {
     return(
         <>
             <form onSubmit={handleSubmit}>
-            <input value={title} onChange={(e) => setTitle(e.target.value)} />
-            <button type="submit">Thêm</button>
+                <input value={title} onChange={(e) => setTitle(e.target.value)} />
+                <button type="submit">Thêm</button>
             </form>        
         </>
     )

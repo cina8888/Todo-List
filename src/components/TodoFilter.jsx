@@ -1,9 +1,9 @@
-export function TodoFilter({setFilter}) {
+export function TodoFilter({onChange}) {
     return(
         <>
-            <button onClick={() => setFilter("All")}>Tất Cả</button>
-            <button onClick={() => setFilter("Pending")}>Chưa Xong</button>
-            <button onClick={() => setFilter("Done")}>Đã Xong</button>
+            <button onClick={() => onChange("All")}>Tất Cả</button>
+            <button onClick={() => onChange("Pending")}>Chưa Xong</button>
+            <button onClick={() => onChange("Done")}>Đã Xong</button>
         </>
     )
 }

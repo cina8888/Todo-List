@@ -10,6 +10,7 @@ function App() {
   const [todos, setTodos] = useState([]);
   const [isError, setError] = useState(false); 
   const [title, setTitle] = useState("");
+  const [filter, setFilter] = useState("All");
 
   useEffect(() =>{
     async function fetchdata() {
@@ -37,6 +38,16 @@ function App() {
     setTitle("");
   }
 
+  function visibleTodos() {
+    let visible = todos;
+    if (filter === "Pending") {
+      visible = todos.filter((i) => i.completed === false);
+    } else if (filter === "Done") {
+      visible = todos.filter((i) => i.completed === true);
+    }
+    return visible;
+  }
+
   function handleToggle(id) {
     setTodos(todos.map((i) => i.id === id ? {...i, completed: !i.completed} : i))
   } 
@@ -55,9 +66,13 @@ function App() {
         <button type="submit">Thêm</button>
       </form>
       
+      <button onClick={() => setFilter("All")}>Tất Cả</button>
+      <button onClick={() => setFilter("Pending")}>Chưa Xong</button>
+      <button onClick={() => setFilter("Done")}>Đã Xong</button>
+    
       <ul>
         {
-          todos.map((i) => (
+          visibleTodos().map((i) => (
             <TodoItem 
               key={i.id} 
               title={i.title} 
